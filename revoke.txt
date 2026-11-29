@@ -2,3 +2,4 @@
 # 生成：python tools/revoke_tool.py key <卡密> / hwid <机器码> / all
 # K:<hash> = 作废卡密   H:<hash> = 作废机器   ALL = 全部作废
 K:bcbad24ffb30241a
+K:ed39f87a1717fd62
