@@ -1,2 +1,4 @@
-# CodeV revoke
-8S72-GWH4-NP89-KLWA
+# CodeV 撤销名单（哈希形式，公开也看不到真实卡密）
+# 生成：python tools/revoke_tool.py key <卡密> / hwid <机器码> / all
+# K:<hash> = 作废卡密   H:<hash> = 作废机器   ALL = 全部作废
+K:bcbad24ffb30241a
