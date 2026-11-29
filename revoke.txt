@@ -1,2 +1,2 @@
-# CodeV 撤销名单
-# 每行一条：完整卡密 / HWID:机器码 / ALL
+# CodeV revoke
+8S72-GWH4-NP89-KLWA
