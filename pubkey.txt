@@ -1,0 +1,23 @@
+# CodeV 授权验签公钥（ed25519）
+
+公钥（hex）：66ca3cc3b36048e235726d9448d8068e6528d16769d3a33793d1d9b416ea19b3
+
+算法：ed25519（Ed25519-dalek v2 / RFC 8032）
+用途：客户端内置此公钥，校验 license.sig 令牌；私钥只在作者机器，不入库、不随包分发。
+
+令牌格式（license.sig，一行）：
+  CODV1.<b64url(payload)>.<b64url(sig64)>
+payload（明文，签名字节覆盖其原始字节）：
+  CARD|HWID|EXP|IP|PORT
+
+  CARD  卡密编号（例：8W7G-VWZ4-NRJQ-SLH3）
+  HWID  机器码（32 位小写 hex）
+  EXP   到期时间（unix 秒）
+  IP    预留（默认 127.0.0.1）
+  PORT  预留（默认 2525）
+
+校验结果码（DLL 导出 cv_k10）：
+  0 通过 / -1 格式错误 / -2 签名不符 / -3 机器码不符 / -4 已过期
+剩余天数：cv_k12；到期时间：cv_k11。
+
+撤销：见 revoke.txt，格式 K:<sha256(卡密)[:16]> / H:<sha256(机器码)[:16]> / ALL
